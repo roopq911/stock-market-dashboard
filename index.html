@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Market Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>📈 Stock Market Dashboard</h1>
+                <p class="subtitle">Real-time stock market data and analysis</p>
+            </div>
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle">🌙</button>
+                <button class="refresh-btn" id="refreshBtn">🔄 Refresh</button>
+            </div>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Enter stock symbol (e.g., AAPL, TSLA, MSFT)..." 
+                    autocomplete="off"
+                >
+                <button id="searchBtn" class="search-btn">
+                    <span>🔍</span> Search
+                </button>
+            </div>
+            <div class="popular-stocks">
+                <span>Popular:</span>
+                <button class="stock-chip" onclick="searchStock('AAPL')">AAPL</button>
+                <button class="stock-chip" onclick="searchStock('TSLA')">TSLA</button>
+                <button class="stock-chip" onclick="searchStock('MSFT')">MSFT</button>
+                <button class="stock-chip" onclick="searchStock('GOOGL')">GOOGL</button>
+                <button class="stock-chip" onclick="searchStock('AMZN')">AMZN</button>
+            </div>
+        </section>
+
+        <!-- Loading Spinner -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Fetching stock data...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" id="errorMessage">
+            <span class="error-icon">❌</span>
+            <p id="errorText">Stock not found!</p>
+        </div>
+
+        <!-- Stock Info Cards -->
+        <section class="stock-info" id="stockInfo">
+            <div class="stock-header">
+                <div class="company-info">
+                    <h2 id="companyName">--</h2>
+                    <p id="stockSymbol">--</p>
+                </div>
+                <button class="watchlist-btn" id="watchlistBtn">
+                    <span id="watchlistIcon">🤍</span> Watchlist
+                </button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Current Price</div>
+                    <div class="stat-value" id="currentPrice">$0.00</div>
+                    <div class="stat-change" id="priceChange">+0.00 (0.00%)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Open</div>
+                    <div class="stat-value" id="openPrice">$0.00</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">High</div>
+                    <div class="stat-value" id="highPrice">$0.00</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Low</div>
+                    <div class="stat-value" id="lowPrice">$0.00</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Volume</div>
+                    <div class="stat-value" id="volume">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Market Cap</div>
+                    <div class="stat-value" id="marketCap">$0</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chart Section -->
+        <section class="chart-section" id="chartSection">
+            <div class="chart-header">
+                <h3>📊 Price Chart</h3>
+                <div class="chart-controls">
+                    <button class="chart-btn active" data-period="1D">1D</button>
+                    <button class="chart-btn" data-period="1W">1W</button>
+                    <button class="chart-btn" data-period="1M">1M</button>
+                    <button class="chart-btn" data-period="3M">3M</button>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="stockChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Watchlist Section -->
+        <section class="watchlist-section">
+            <div class="watchlist-header">
+                <h3>⭐ My Watchlist</h3>
+                <button class="clear-watchlist" id="clearWatchlist">Clear All</button>
+            </div>
+            <div class="watchlist-grid" id="watchlistGrid">
+                <p class="no-watchlist">No stocks in watchlist. Start adding!</p>
+            </div>
+        </section>
+
+        <!-- Market Overview -->
+        <section class="market-overview">
+            <h3>🌍 Market Overview</h3>
+            <div class="market-grid" id="marketGrid">
+                <div class="market-card">
+                    <h4>S&P 500</h4>
+                    <p class="market-value">4,783.45</p>
+                    <p class="market-change positive">+0.85%</p>
+                </div>
+                <div class="market-card">
+                    <h4>Dow Jones</h4>
+                    <p class="market-value">37,545.33</p>
+                    <p class="market-change positive">+0.45%</p>
+                </div>
+                <div class="market-card">
+                    <h4>NASDAQ</h4>
+                    <p class="market-value">15,074.57</p>
+                    <p class="market-change positive">+1.12%</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
